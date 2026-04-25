@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.4", nodesep="0.6", ranksep="0.8"];
+  node [shape=record, fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=10, arrowhead=empty];
+
+  Veiculo [label="{Veiculo (abstract)|- placa: String\l- capacidadeKg: double\l|+ Veiculo(placa: String, capacidadeKg: double)\l+ getPlaca(): String\l+ setPlaca(placa: String): void\l+ getCapacidadeKg(): double\l+ setCapacidadeKg(capacidadeKg: double): void\l+ getTipo(): String\l}"];
+  Caminhao [label="{Caminhao|- quantidadeEixos: int\l|+ Caminhao(placa: String, capacidadeKg: double, quantidadeEixos: int)\l+ getQuantidadeEixos(): int\l+ setQuantidadeEixos(quantidadeEixos: int): void\l+ getTipo(): String\l}"];
+  Moto [label="{Moto|- possuiBau: boolean\l|+ Moto(placa: String, capacidadeKg: double, possuiBau: boolean)\l+ isPossuiBau(): boolean\l+ setPossuiBau(possuiBau: boolean): void\l+ getTipo(): String\l}"];
+  Pacote [label="{Pacote|- codigo: String\l- pesoKg: double\l- status: String\l|+ Pacote(codigo: String, pesoKg: double, status: String)\l+ getCodigo(): String\l+ setCodigo(codigo: String): void\l+ getPesoKg(): double\l+ setPesoKg(pesoKg: double): void\l+ getStatus(): String\l+ setStatus(status: String): void\l+ alterarStatus(novoStatus: String): void\l}"];
+  Rota [label="{Rota|- pacote: Pacote\l- veiculo: Veiculo\l|+ Rota(pacote: Pacote, veiculo: Veiculo)\l+ getPacote(): Pacote\l+ setPacote(pacote: Pacote): void\l+ getVeiculo(): Veiculo\l+ setVeiculo(veiculo: Veiculo): void\l+ iniciarEntrega(): void\l}"];
+  Principal [label="{Principal||+ main(args: String[]): void\l}"];
+
+  Caminhao -> Veiculo;
+  Moto -> Veiculo;
+  Rota -> Pacote [arrowhead=vee, label="usa 1"];
+  Rota -> Veiculo [arrowhead=vee, label="usa 1"];
+  Principal -> Rota [style=dashed, arrowhead=vee, label="cria"];
+}
